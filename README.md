@@ -16,6 +16,16 @@ Open `http://127.0.0.1:4173`.
 
 No package installation, database, account, API key, or network service is required for the app itself.
 
+## Demo
+
+- [Live app](https://softpeanut.github.io/shipproof/)
+- [28-second demo video](https://softpeanut.github.io/shipproof/shipproof-demo.mp4)
+- [Presentation slides](https://softpeanut.github.io/shipproof/demo.html)
+
+The video is reproducible from viewport captures with `scripts/make-demo-video.swift`. It shows
+the local application and verification architecture without claiming that an unauthenticated Kane
+run passed.
+
 ## Primary flow
 
 1. Name a release.

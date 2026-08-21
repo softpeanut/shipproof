@@ -3,3 +3,4 @@
 artifacts/kane/*.ndjson
 artifacts/kane/agent-feedback.md
 node_modules/
+demo/frames/
