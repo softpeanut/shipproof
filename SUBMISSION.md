@@ -16,6 +16,15 @@ ShipProof is a local-first release-evidence workspace for developers and reviewe
 - Demo video: https://softpeanut.github.io/shipproof/shipproof-demo.mp4
 - Presentation slides: https://softpeanut.github.io/shipproof/demo.html
 
+## Eligibility and deadline status
+
+- Submission deadline: **2026-08-22 03:29 KST** (21 August, 11:59 PM IST).
+- Cash prizes: $3,000 / $2,000 / $1,000 for the top three; selection is competitive and counts as zero revenue until awarded and withdrawable.
+- TestMu AI was not available before submission and was reported truthfully as `No`; authenticated Kane evidence may still be added to the repository after explicit login approval.
+- Luma registration was confirmed on 2026-08-21. The supplied LinkedIn URL, company, job title, and GitHub username were matched to public/current evidence rather than invented.
+- The final demo field requested an unlisted YouTube or Drive URL. The directly playable public MP4 was accepted by the form and submitted without representing it as a YouTube or Drive asset.
+- SurveyMonkey confirmed the final submission at 2026-08-21 17:34 KST with `RespondentPageRedirect` and “Thank you for submitting your responses!”
+
 ## Three-minute demo outline
 
 ### 0:00–0:25 — The problem
@@ -51,5 +60,7 @@ Return to the ready screen: “Confidence is a claim. Proof is a file.”
 - [x] Machine-result-to-agent feedback seam
 - [x] Unit tests for readiness and green/red feedback behavior
 - [ ] Authenticated Kane run and committed result evidence
-- [x] Demo video URL
-- [ ] Luma registration and final submission form
+- [x] Reproducible demo video asset
+- [ ] Accepted unlisted YouTube or Drive demo URL
+- [x] Luma event registration
+- [x] Final SurveyMonkey submission
