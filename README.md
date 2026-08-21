@@ -64,6 +64,12 @@ This closes the loop at an explicit seam that any coding agent can consume. Kane
 
 All release data stays in the current browser tab. ShipProof sends nothing to a backend and includes no analytics.
 
+## Technical writing
+
+- [Building a Release Proof Loop with Kane CLI and Node.js](articles/01-release-proof-loop.md)
+- [AI Coding Agents Do Not Need More Confidence. They Need Proof Contracts.](articles/02-confidence-is-not-evidence.md)
+- [Parsing NDJSON Without Losing the Failure You Need to Debug](articles/03-ndjson-failure-evidence.md)
+
 ## License
 
 MIT
