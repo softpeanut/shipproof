@@ -1,0 +1,16 @@
+{
+  "name": "shipproof",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn release criteria into a portable proof pack, verified by Kane CLI.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "verify": "bash scripts/verify-with-kane.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

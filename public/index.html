@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Build a release proof pack from acceptance criteria and Kane verification evidence." />
+    <title>ShipProof — evidence before confidence</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="ShipProof home">
+          <span class="brand-mark">SP</span>
+          <span>ShipProof</span>
+        </a>
+        <span class="status"><i></i> local-first</span>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Release evidence, assembled</p>
+        <h1>Confidence is a claim.<br /><em>Proof is a file.</em></h1>
+        <p class="lede">Turn a release goal into concrete checks, attach Kane CLI results, and export one reviewable proof pack.</p>
+      </section>
+
+      <section class="workspace" aria-label="Release proof workspace">
+        <div class="panel composer">
+          <div class="panel-head">
+            <div>
+              <span class="step">01</span>
+              <h2>Define the release</h2>
+            </div>
+            <button id="load-example" class="text-button" type="button">Load example</button>
+          </div>
+
+          <label for="release-name">Release name</label>
+          <input id="release-name" maxlength="80" placeholder="e.g. Checkout v2" autocomplete="off" />
+
+          <label for="criterion">Acceptance criterion</label>
+          <div class="criterion-entry">
+            <input id="criterion" maxlength="180" placeholder="A user can complete the primary flow…" autocomplete="off" />
+            <button id="add-criterion" class="primary" type="button">Add check</button>
+          </div>
+          <p id="input-error" class="error" role="alert" aria-live="polite"></p>
+
+          <div id="criteria" class="criteria" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state">
+            <span>0/3</span>
+            <p>Add at least three observable outcomes. Each becomes a verification contract.</p>
+          </div>
+        </div>
+
+        <aside class="panel proof">
+          <div class="panel-head">
+            <div>
+              <span class="step">02</span>
+              <h2>Build the proof</h2>
+            </div>
+            <span id="readiness" class="readiness">Not ready</span>
+          </div>
+
+          <div class="score-block">
+            <div class="score-copy">
+              <strong id="score">0%</strong>
+              <span>evidence coverage</span>
+            </div>
+            <div class="meter"><i id="meter-fill"></i></div>
+          </div>
+
+          <div class="summary-grid">
+            <div><strong id="total-count">0</strong><span>checks</span></div>
+            <div><strong id="pass-count">0</strong><span>passing</span></div>
+            <div><strong id="fail-count">0</strong><span>blocked</span></div>
+          </div>
+
+          <div class="kane-card">
+            <span class="kane-icon">K</span>
+            <div>
+              <strong>Kane verification loop</strong>
+              <p>Run <code>npm run verify</code>. The stable NDJSON result becomes agent feedback and release evidence.</p>
+            </div>
+          </div>
+
+          <button id="export" class="export" type="button" disabled>Export proof pack</button>
+          <p id="export-note" class="export-note" aria-live="polite">Three checks are required before export.</p>
+        </aside>
+      </section>
+    </main>
+
+    <template id="criterion-template">
+      <article class="criterion-card">
+        <button class="state-button" type="button" aria-label="Change verification state"><span></span></button>
+        <div class="criterion-copy">
+          <p></p>
+          <small>UNVERIFIED</small>
+        </div>
+        <button class="remove" type="button" aria-label="Remove criterion">×</button>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

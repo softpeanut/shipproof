@@ -1,0 +1,5 @@
+.DS_Store
+.testmuai/evidence/
+artifacts/kane/*.ndjson
+artifacts/kane/agent-feedback.md
+node_modules/

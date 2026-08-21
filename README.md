@@ -1,0 +1,67 @@
+# ShipProof
+
+ShipProof turns acceptance criteria into a compact release evidence pack. A team can define observable outcomes, record pass/fail evidence, see whether a release is actually ready, and export the decision as Markdown.
+
+The project was built for the Kane CLI Online Hackathon. Its verification loop treats Kane's stable `run_end` NDJSON event as machine-readable feedback for the coding agent instead of presenting browser automation as a screenshot-only demo.
+
+## Run locally
+
+Requirements: Node.js 20 or newer.
+
+```bash
+npm start
+```
+
+Open `http://127.0.0.1:4173`.
+
+No package installation, database, account, API key, or network service is required for the app itself.
+
+## Primary flow
+
+1. Name a release.
+2. Add at least three observable acceptance criteria, or load the example.
+3. Cycle each criterion through unverified, passed, and failed states.
+4. Review evidence coverage and the computed ship/no-ship decision.
+5. Export a Markdown proof pack.
+
+The app intentionally allows exporting a blocked release: hiding negative evidence would make the artifact less trustworthy. `Ready to ship` is shown only when at least three criteria exist and all pass.
+
+## Test
+
+```bash
+npm test
+```
+
+The unit suite covers state transitions, the release-readiness invariant, and preservation of a blocking decision in the exported proof pack.
+
+## Verify with Kane CLI
+
+Install Kane CLI using the organizer's documented method, start ShipProof in one terminal, then run:
+
+```bash
+npm run verify
+```
+
+The script executes [`verification/primary-flow_test.md`](verification/primary-flow_test.md), saves Kane's raw NDJSON under `artifacts/kane/`, finds the stable `run_end` event, and writes one of two feedback contracts:
+
+- Passing run: preserve the verified behavior.
+- Failing run: diagnose and repair the observable failure, keep the verification flow unchanged, run unit tests, and rerun Kane.
+
+This closes the loop at an explicit seam that any coding agent can consume. Kane decides whether the user-visible contract passed; the agent does not get to weaken the contract to make itself green.
+
+## Architecture
+
+- `public/`: dependency-free web application and domain model
+- `server.mjs`: small static server with path containment and no-store responses
+- `verification/`: plain-English Kane acceptance flow
+- `scripts/verify-with-kane.sh`: evidence capture
+- `scripts/write-agent-feedback.mjs`: stable result parsing and agent feedback generation
+- `test/`: Node's built-in test runner
+
+## Privacy
+
+All release data stays in the current browser tab. ShipProof sends nothing to a backend and includes no analytics.
+
+## License
+
+MIT
