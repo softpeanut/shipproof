@@ -49,6 +49,8 @@ The script executes [`verification/primary-flow_test.md`](verification/primary-f
 
 This closes the loop at an explicit seam that any coding agent can consume. Kane decides whether the user-visible contract passed; the agent does not get to weaken the contract to make itself green.
 
+`verify-with-kane.sh` deliberately captures Kane's terminal result even when the test fails. This ensures a red run still becomes actionable agent feedback instead of disappearing because a shell pipeline exited early.
+
 ## Architecture
 
 - `public/`: dependency-free web application and domain model
