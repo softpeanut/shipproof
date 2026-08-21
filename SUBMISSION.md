@@ -13,6 +13,8 @@ ShipProof is a local-first release-evidence workspace for developers and reviewe
 - Live app: https://softpeanut.github.io/shipproof/
 - Source: https://github.com/softpeanut/shipproof
 - Primary Kane contract: https://github.com/softpeanut/shipproof/blob/main/verification/primary-flow_test.md
+- Demo video: https://softpeanut.github.io/shipproof/shipproof-demo.mp4
+- Presentation slides: https://softpeanut.github.io/shipproof/demo.html
 
 ## Three-minute demo outline
 
@@ -49,5 +51,5 @@ Return to the ready screen: “Confidence is a claim. Proof is a file.”
 - [x] Machine-result-to-agent feedback seam
 - [x] Unit tests for readiness and green/red feedback behavior
 - [ ] Authenticated Kane run and committed result evidence
-- [ ] Demo video URL
+- [x] Demo video URL
 - [ ] Luma registration and final submission form
