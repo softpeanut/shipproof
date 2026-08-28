@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const page = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+const bundleCard = readFileSync(new URL("../public/offline-ops-bundle-card.svg", import.meta.url), "utf8");
 
 test("offers only the completed bounded release-proof kit", () => {
   for (const document of [page, readme]) {
@@ -22,4 +23,10 @@ test("offers only the completed bounded release-proof kit", () => {
 test("the kit offer does not request personal or private project data", () => {
   assert.match(page, /no account, API key, backend, or subscription/);
   assert.doesNotMatch(page, /real name|email address|phone|private repository|upload your/iu);
+});
+
+test("bundle card is a bounded local-tool asset without identity metadata", () => {
+  assert.match(bundleCard, /Offline Builder and Seller Ops Bundle/);
+  assert.match(bundleCard, /No upload · no subscription · no AI calls/);
+  assert.doesNotMatch(bundleCard, /gimbeom|naver\.com|\/Users\/|<metadata/iu);
 });
