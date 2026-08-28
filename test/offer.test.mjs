@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const page = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const bundleCard = readFileSync(new URL("../public/offline-ops-bundle-card.svg", import.meta.url), "utf8");
+const bundleTerms = readFileSync(new URL("../OFFLINE-OPS-BUNDLE-TERMS.md", import.meta.url), "utf8");
 
 test("offers only the completed bounded release-proof kit", () => {
   for (const document of [page, readme]) {
@@ -29,4 +30,13 @@ test("bundle card is a bounded local-tool asset without identity metadata", () =
   assert.match(bundleCard, /Offline Builder and Seller Ops Bundle/);
   assert.match(bundleCard, /No upload · no subscription · no AI calls/);
   assert.doesNotMatch(bundleCard, /gimbeom|naver\.com|\/Users\/|<metadata/iu);
+});
+
+test("public bundle terms fix the tier, delivery, and privacy boundaries", () => {
+  assert.match(bundleTerms, /Personal: 75,000 sats for one user/);
+  assert.match(bundleTerms, /Team: 300,000 sats for up to ten users/);
+  assert.match(bundleTerms, /buyer-only GitHub repository within one business\s+day/);
+  assert.match(bundleTerms, /Only a GitHub username and tier are requested/);
+  assert.match(bundleTerms, /Do not provide a real name, email, address/);
+  assert.match(bundleTerms, /does not guarantee approval,\s+acceptance, payment, safety, compliance, or any business outcome/);
 });
