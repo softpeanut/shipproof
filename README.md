@@ -74,6 +74,14 @@ This closes the loop at an explicit seam that any coding agent can consume. Kane
 
 All release data stays in the current browser tab. ShipProof sends nothing to a backend and includes no analytics.
 
+## Optional offline kit
+
+The completed [Release Proof Kit](https://shopstr.market/listing/naddr1qvzqqqrkcgpzqul3a9tjj4q5kh55hww8h9dnhn3cddnmnhyun5gg48x0w0qyvtd9qy28wumn8ghj7un9d3shjtnyv9kh2uewd9hszrthwden5te0dehhxtnvdakqqfmjv4kx2ctnv5khqun0danz66mfwskk7enxd35kuefdvdkxjtt5v4khqmrpw3jhxha73kd)
+is a separate, one-time licensed ZIP with an offline Node.js CLI, documentary JSON Schema,
+passing and blocked examples, five Markdown templates, and a checksum manifest. Personal is 15,000
+sats for one user; Team is 100,000 sats for up to 10 named users in one legal organization. It is
+not a deployment service, security audit, compliance certification, or release guarantee.
+
 ## Technical writing
 
 - [Building a Release Proof Loop with Kane CLI and Node.js](articles/01-release-proof-loop.md)
